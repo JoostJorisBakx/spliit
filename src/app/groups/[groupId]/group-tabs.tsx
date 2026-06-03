@@ -22,12 +22,13 @@ export function GroupTabs({ groupId }: Props) {
 
   const { data: stats } = trpc.groups.expenses.stats.useQuery({ groupId })
 
-  // Primary tabs — Stats / Information / Settings are still accessible by URL
-  // but removed from the tab bar to reduce visual noise on mobile.
   const primaryTabs = [
     { value: 'expenses', label: t('Expenses.title') },
     { value: 'balances', label: t('Balances.title') },
     { value: 'activity', label: t('Activity.title') },
+    { value: 'stats', label: t('Stats.title') },
+    { value: 'information', label: t('Information.title') },
+    { value: 'edit', label: t('Settings.title') },
   ]
 
   return (
