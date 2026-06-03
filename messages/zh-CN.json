@@ -45,6 +45,8 @@
     "paidBy": "<strong>{paidBy}</strong> 为 <paidFor></paidFor> 支付。",
     "receivedBy": "<strong>{paidBy}</strong> 为 <paidFor></paidFor> 接收。",
     "yourBalance": "你的余额：",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "everyone": "所有人",
     "notInvolved": "您无需支付"
   },

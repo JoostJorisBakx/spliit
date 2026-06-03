@@ -43,7 +43,9 @@
   "ExpenseCard": {
     "paidBy": "<strong>{paidBy}</strong> maksoi {forCount, plural, =1 {henkilön} other {henkilöiden}} <paidFor></paidFor> puolesta",
     "receivedBy": "<strong>{paidBy}</strong> sai rahaa {forCount, plural, =1 {henkilön} other {henkilöiden}} <paidFor></paidFor> puolesta",
-    "yourBalance": "Saldosi:"
+    "yourBalance": "Saldosi:",
+    "yourShare": "Your share",
+    "youPaid": "You paid"
   },
   "Groups": {
     "myGroups": "Omat ryhmät",

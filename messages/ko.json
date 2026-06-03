@@ -337,6 +337,8 @@
     "paidBy": "<strong>{paidBy}</strong>가 <paidFor></paidFor>를 위해 결제함",
     "everyone": "모두",
     "yourBalance": "내 잔액:",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "notInvolved": "당신은 관련이 없어요"
   },
   "ExpenseDocumentsInput": {

@@ -68,22 +68,24 @@
     --hair: rgba(22, 21, 15, 0.14);
     --chip: rgba(22, 21, 15, 0.05);
     --faint: rgba(22, 21, 15, 0.34);
+    /* Eyebrow uses rgba so it reads warm on any background */
+    --eyebrow-color: rgba(22, 21, 15, 0.55);
   }
 
   .dark {
     /* Editorial B&W + cobalt accent (dark) */
     --background: 60 4% 7%;        /* #121211 */
     --foreground: 52 14% 95%;      /* #F3F2EC */
-    --card: 60 4% 10%;
+    --card: 60 4% 11%;             /* #1B1B19 */
     --card-foreground: 52 14% 95%;
-    --popover: 60 4% 10%;
+    --popover: 60 4% 11%;
     --popover-foreground: 52 14% 95%;
     --primary: 231 97% 59%;        /* keep cobalt in dark too */
     --primary-foreground: 0 0% 100%;
     --secondary: 60 4% 13%;
     --secondary-foreground: 52 14% 95%;
     --muted: 60 4% 13%;
-    --muted-foreground: 52 10% 50%;
+    --muted-foreground: 52 8% 60%; /* slightly brighter than before */
     --accent: 60 4% 13%;
     --accent-foreground: 52 14% 95%;
     --destructive: 0 87% 47%;
@@ -97,6 +99,8 @@
     --hair: rgba(243, 242, 236, 0.16);
     --chip: rgba(243, 242, 236, 0.07);
     --faint: rgba(243, 242, 236, 0.36);
+    /* Eyebrow: warm off-white at 58% opacity — matches prototype dark.muted */
+    --eyebrow-color: rgba(243, 242, 236, 0.58);
   }
 }
 
@@ -137,7 +141,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: hsl(var(--muted-foreground));
+  color: var(--eyebrow-color);
 }
 
 .hairline {

@@ -65,9 +65,6 @@ export function ExpenseCard({
         <div className="eyebrow mt-1">
           {expense.category?.name ?? 'Other'} · {expense.paidBy.name} paid
         </div>
-        <div className="eyebrow mt-1">
-          <ActiveUserBalance {...{ groupId, currency, expense }} />
-        </div>
       </div>
       <div className="text-right flex-shrink-0">
         <div
@@ -78,8 +75,8 @@ export function ExpenseCard({
         >
           {formatCurrency(currency, expense.amount, locale)}
         </div>
-        <div className="eyebrow mt-1">
-          {formatDateOnly(expense.expenseDate, locale, { dateStyle: 'medium' })}
+        <div className="mt-1">
+          <ActiveUserBalance {...{ groupId, currency, expense }} />
         </div>
       </div>
     </div>

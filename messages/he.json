@@ -46,6 +46,8 @@
     "everyone": "כולם",
     "receivedBy": "התקבל על ידי <strong>{paidBy}</strong> עבור <paidFor></paidFor>",
     "yourBalance": "היתרה שלך:",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "notInvolved": "אתה לא מעורב"
   },
   "Groups": {

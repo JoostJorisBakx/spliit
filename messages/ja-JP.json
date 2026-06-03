@@ -45,6 +45,8 @@
     "paidBy": "<strong>{paidBy}</strong>が<paidFor></paidFor>のために支払いました",
     "receivedBy": "<strong>{paidBy}</strong>が<paidFor></paidFor>のために受け取りました",
     "yourBalance": "あなたの残高:",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "everyone": "全員",
     "notInvolved": "あなたは関係していません"
   },

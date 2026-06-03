@@ -43,7 +43,9 @@
   "ExpenseCard": {
     "paidBy": "由 <strong>{paidBy}</strong> 支付 <paidFor></paidFor>。",
     "receivedBy": "由 <strong>{paidBy}</strong> 收取 <paidFor></paidFor>。",
-    "yourBalance": "你的餘額："
+    "yourBalance": "你的餘額：",
+    "yourShare": "Your share",
+    "youPaid": "You paid"
   },
   "Groups": {
     "myGroups": "我的群組",

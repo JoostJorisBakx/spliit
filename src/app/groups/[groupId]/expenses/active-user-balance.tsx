@@ -19,28 +19,21 @@ export function ActiveUserBalance({ groupId, currency, expense }: Props) {
   }
 
   const balances = getBalances([expense])
-  let fmtBalance = <>{t('notInvolved')}</>
-  if (Object.hasOwn(balances, activeUserId)) {
-    const balance = balances[activeUserId]
-    let balanceDetail = <></>
-    if (balance.paid > 0 && balance.paidFor > 0) {
-      balanceDetail = (
-        <>
-          {' ('}
-          <Money {...{ currency, amount: balance.paid }} />
-          {' - '}
-          <Money {...{ currency, amount: balance.paidFor }} />
-          {')'}
-        </>
-      )
-    }
-    fmtBalance = (
-      <>
-        {t('yourBalance')}{' '}
-        <Money {...{ currency, amount: balance.total }} bold colored />
-        {balanceDetail}
-      </>
+  if (!Object.hasOwn(balances, activeUserId)) return null
+  const balance = balances[activeUserId]
+  if (balance.paidFor === 0) return null
+
+  if (balance.paid > 0) {
+    return (
+      <div className="eyebrow" style={{ color: 'hsl(var(--primary))' }}>
+        {t('youPaid')}
+      </div>
     )
   }
-  return <div className="text-xs text-muted-foreground">{fmtBalance}</div>
+
+  return (
+    <div className="eyebrow">
+      {t('yourShare')} <Money {...{ currency, amount: balance.paidFor }} />
+    </div>
+  )
 }

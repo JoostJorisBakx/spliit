@@ -46,6 +46,8 @@
     "everyone": "everyone",
     "receivedBy": "Received by <strong>{paidBy}</strong> for <paidFor></paidFor>",
     "yourBalance": "Your balance:",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "notInvolved": "You are not involved"
   },
   "Groups": {

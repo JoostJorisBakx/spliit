@@ -44,7 +44,9 @@
   "ExpenseCard": {
     "paidBy": "Opłacone przez <strong>{paidBy}</strong> dla <paidFor></paidFor>",
     "receivedBy": "Otrzymane przez <strong>{paidBy}</strong> od <paidFor></paidFor>",
-    "yourBalance": "Twjoje saldo:"
+    "yourBalance": "Twjoje saldo:",
+    "yourShare": "Your share",
+    "youPaid": "You paid"
   },
   "Groups": {
     "myGroups": "Moje grupy",

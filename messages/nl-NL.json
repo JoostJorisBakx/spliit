@@ -46,6 +46,8 @@
     "everyone": "iedereen",
     "receivedBy": "Ontvangen door <strong>{paidBy}</strong> voor <paidFor></paidFor>",
     "yourBalance": "Jouw balans:",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "notInvolved": "Je bent hier niet bij betrokken"
   },
   "Groups": {

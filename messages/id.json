@@ -46,6 +46,8 @@
     "everyone": "semua orang",
     "receivedBy": "Diterima oleh <strong>{paidBy}</strong> untuk <paidFor></paidFor>",
     "yourBalance": "Saldo Anda:",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "notInvolved": "Anda tidak terlibat"
   },
   "Groups": {

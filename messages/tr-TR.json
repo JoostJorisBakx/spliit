@@ -43,7 +43,9 @@
   "ExpenseCard": {
     "paidBy": "<strong>{paidBy}</strong> tarafından ödendi, <paidFor></paidFor> için",
     "receivedBy": "<strong>{paidBy}</strong> tarafından alındı, <paidFor></paidFor> için",
-    "yourBalance": "Bakiyeniz:"
+    "yourBalance": "Bakiyeniz:",
+    "yourShare": "Your share",
+    "youPaid": "You paid"
   },
   "Groups": {
     "myGroups": "Gruplarım",

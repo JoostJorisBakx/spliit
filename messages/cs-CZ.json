@@ -44,7 +44,9 @@
   "ExpenseCard": {
     "paidBy": "Zaplatil/a <strong>{paidBy}</strong> za <paidFor></paidFor>",
     "receivedBy": "Obdržel/a <strong>{paidBy}</strong> od <paidFor></paidFor>",
-    "yourBalance": "Váš zůstatek:"
+    "yourBalance": "Váš zůstatek:",
+    "yourShare": "Your share",
+    "youPaid": "You paid"
   },
   "Groups": {
     "myGroups": "Moje skupiny",

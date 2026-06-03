@@ -24,13 +24,13 @@ export function GroupTabs({ groupId }: Props) {
   ]
 
   return (
-    <div className="flex gap-5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+    <div className="flex gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden min-w-0">
       {tabs.map(({ value, label }) => (
         <Link
           key={value}
           href={`/groups/${groupId}/${value}`}
           className={cn(
-            'relative pb-3 font-display text-lg font-extrabold tracking-tight whitespace-nowrap transition-colors',
+            'relative pb-3 font-display text-base sm:text-lg font-extrabold tracking-tight whitespace-nowrap transition-colors flex-shrink-0',
             active === value
               ? 'text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[3px] after:bg-primary after:content-[\'\']'
               : 'text-muted-foreground hover:text-foreground',

@@ -4,10 +4,10 @@ import { getGroupExpensesAction } from '@/app/groups/[groupId]/expenses/expense-
 import { Button } from '@/components/ui/button'
 import { SearchBar } from '@/components/ui/search-bar'
 import { Skeleton } from '@/components/ui/skeleton'
-import { getCurrencyFromGroup } from '@/lib/utils'
+import { getCurrencyFromGroup, formatCurrency } from '@/lib/utils'
 import { trpc } from '@/trpc/client'
-import dayjs, { type Dayjs } from 'dayjs'
-import { useTranslations } from 'next-intl'
+import dayjs from 'dayjs'
+import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { forwardRef, useEffect, useMemo, useState } from 'react'
 import { useInView } from 'react-intersection-observer'
@@ -20,42 +20,26 @@ type ExpensesType = NonNullable<
   Awaited<ReturnType<typeof getGroupExpensesAction>>
 >
 
-const EXPENSE_GROUPS = {
-  UPCOMING: 'upcoming',
-  THIS_WEEK: 'thisWeek',
-  EARLIER_THIS_MONTH: 'earlierThisMonth',
-  LAST_MONTH: 'lastMonth',
-  EARLIER_THIS_YEAR: 'earlierThisYear',
-  LAST_YEAR: 'lastYear',
-  OLDER: 'older',
+function formatDateLabel(dateStr: string): string {
+  const d = dayjs(dateStr)
+  const wd = d.format('ddd').toUpperCase()
+  const day = d.date()
+  const mo = d.format('MMM').toUpperCase()
+  return `${wd} · ${day} ${mo}`
 }
 
-function getExpenseGroup(date: Dayjs, today: Dayjs) {
-  if (today.isBefore(date)) {
-    return EXPENSE_GROUPS.UPCOMING
-  } else if (today.isSame(date, 'week')) {
-    return EXPENSE_GROUPS.THIS_WEEK
-  } else if (today.isSame(date, 'month')) {
-    return EXPENSE_GROUPS.EARLIER_THIS_MONTH
-  } else if (today.subtract(1, 'month').isSame(date, 'month')) {
-    return EXPENSE_GROUPS.LAST_MONTH
-  } else if (today.isSame(date, 'year')) {
-    return EXPENSE_GROUPS.EARLIER_THIS_YEAR
-  } else if (today.subtract(1, 'year').isSame(date, 'year')) {
-    return EXPENSE_GROUPS.LAST_YEAR
-  } else {
-    return EXPENSE_GROUPS.OLDER
-  }
-}
-
-function getGroupedExpensesByDate(expenses: ExpensesType) {
-  const today = dayjs()
-  return expenses.reduce((result: { [key: string]: ExpensesType }, expense) => {
-    const expenseGroup = getExpenseGroup(dayjs(expense.expenseDate), today)
-    result[expenseGroup] = result[expenseGroup] ?? []
-    result[expenseGroup].push(expense)
-    return result
-  }, {})
+function getGroupedExpensesByExactDate(expenses: ExpensesType) {
+  const result: { [dateKey: string]: ExpensesType } = {}
+  ;[...expenses]
+    .sort((a, b) =>
+      new Date(b.expenseDate) > new Date(a.expenseDate) ? 1 : -1,
+    )
+    .forEach((e) => {
+      const key = dayjs(e.expenseDate).format('YYYY-MM-DD')
+      result[key] = result[key] ?? []
+      result[key].push(e)
+    })
+  return result
 }
 
 export function ExpenseList() {
@@ -133,8 +117,11 @@ const ExpenseListForSearch = ({
     if (inView && hasMore && !isLoading) fetchNextPage()
   }, [fetchNextPage, hasMore, inView, isLoading])
 
+  const locale = useLocale()
+  const currency = group ? getCurrencyFromGroup(group) : undefined
+
   const groupedExpensesByDate = useMemo(
-    () => (expenses ? getGroupedExpensesByDate(expenses) : {}),
+    () => (expenses ? getGroupedExpensesByExactDate(expenses) : {}),
     [expenses],
   )
 
@@ -154,16 +141,18 @@ const ExpenseListForSearch = ({
 
   return (
     <>
-      {Object.values(EXPENSE_GROUPS).map((expenseGroup: string) => {
-        let groupExpenses = groupedExpensesByDate[expenseGroup]
-        if (!groupExpenses || groupExpenses.length === 0) return null
-
+      {Object.entries(groupedExpensesByDate).map(([dateKey, groupExpenses]) => {
+        const subtotal = groupExpenses.reduce((s, e) => s + e.amount, 0)
         return (
-          <div key={expenseGroup}>
-            <div className="sticky top-14 z-10 bg-background/95 backdrop-blur py-2">
-              <span className="eyebrow">{t(`Groups.${expenseGroup}`)}</span>
+          <div key={dateKey}>
+            <div className="sticky top-14 z-10 bg-background/95 backdrop-blur flex items-baseline justify-between" style={{ paddingTop: 18, paddingBottom: 4 }}>
+              <span className="eyebrow">{formatDateLabel(dateKey)}</span>
+              {currency && (
+                <span className="eyebrow tabular-nums">
+                  {formatCurrency(currency, subtotal, locale)}
+                </span>
+              )}
             </div>
-            <div className="hairline" />
             {groupExpenses.map((expense, idx) => (
               <div key={expense.id}>
                 <ExpenseCard

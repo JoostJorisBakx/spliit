@@ -46,6 +46,8 @@
     "everyone": "denak",
     "receivedBy": "<strong>{paidBy}</strong>-k jasota <paidFor></paidFor>-rentzat",
     "yourBalance": "Zure saldoa:",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "notInvolved": "Ez duzu parte hartzen"
   },
   "Groups": {

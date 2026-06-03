@@ -45,6 +45,8 @@
     "paidBy": "Gezahlt von <strong>{paidBy}</strong> für <paidFor></paidFor>",
     "receivedBy": "Empfangen von <strong>{paidBy}</strong> für <paidFor></paidFor>",
     "yourBalance": "Deine Bilanz:",
+    "yourShare": "Your share",
+    "youPaid": "You paid",
     "everyone": "jeder",
     "notInvolved": "Du bist nicht involviert"
   },

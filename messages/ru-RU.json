@@ -44,7 +44,9 @@
   "ExpenseCard": {
     "paidBy": "Потратил <strong>{paidBy}</strong> за <paidFor></paidFor>",
     "receivedBy": "Получил <strong>{paidBy}</strong> за <paidFor></paidFor>",
-    "yourBalance": "Изменение баланса участника:"
+    "yourBalance": "Изменение баланса участника:",
+    "yourShare": "Your share",
+    "youPaid": "You paid"
   },
   "Groups": {
     "myGroups": "Мои группы",
