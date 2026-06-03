@@ -67,12 +67,12 @@ function Content({ children }: { children: React.ReactNode }) {
       <header className="sticky left-0 right-0 top-0 z-50 flex h-14 items-center justify-between border-b border-[var(--hair)] bg-background/95 px-4 backdrop-blur-md sm:px-8">
         <div className="flex items-center gap-4">
           <Link
-            className="eyebrow transition-colors hover:text-foreground"
+            className="eyebrow transition-colors hover:text-foreground hidden sm:inline"
             href="https://jorisbakx.nl"
           >
             ← jorisbakx.nl
           </Link>
-          <span style={{ color: 'var(--hair)', fontSize: 18 }}>|</span>
+          <span style={{ color: 'var(--hair)', fontSize: 18 }} className="hidden sm:inline">|</span>
           <Link
             className="font-display text-base font-extrabold tracking-tight text-foreground transition-colors hover:text-primary"
             href="/"

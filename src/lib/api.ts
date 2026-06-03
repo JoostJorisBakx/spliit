@@ -379,6 +379,14 @@ export async function getGroupExpenseCount(groupId: string) {
   return prisma.expense.count({ where: { groupId } })
 }
 
+export async function getGroupExpenseStats(groupId: string) {
+  const [count, agg] = await Promise.all([
+    prisma.expense.count({ where: { groupId } }),
+    prisma.expense.aggregate({ where: { groupId }, _sum: { amount: true } }),
+  ])
+  return { count, total: agg._sum.amount ?? 0 }
+}
+
 export async function getExpense(groupId: string, expenseId: string) {
   return prisma.expense.findUnique({
     where: { id: expenseId },

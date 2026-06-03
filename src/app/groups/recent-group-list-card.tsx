@@ -63,7 +63,8 @@ export function RecentGroupListCard({
                 <Button
                   size="icon"
                   variant="ghost"
-                  className="-my-2 h-8 w-8"
+                  className="-my-2 h-11 w-11"
+                  aria-label={isStarred ? t('unstar') : t('star')}
                   onClick={(event) => {
                     event.stopPropagation()
                     if (isStarred) {
@@ -76,9 +77,9 @@ export function RecentGroupListCard({
                   }}
                 >
                   {isStarred ? (
-                    <StarFilledIcon className="w-3.5 h-3.5 text-primary" />
+                    <StarFilledIcon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                   ) : (
-                    <Star className="w-3.5 h-3.5 text-muted-foreground" />
+                    <Star className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
                   )}
                 </Button>
                 <DropdownMenu>
@@ -86,9 +87,10 @@ export function RecentGroupListCard({
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="-my-2 h-8 w-8"
+                      className="-my-2 h-11 w-11"
+                      aria-label={t('moreOptions')}
                     >
-                      <MoreHorizontal className="w-3.5 h-3.5" />
+                      <MoreHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">

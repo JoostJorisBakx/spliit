@@ -459,6 +459,7 @@ export function ExpenseForm({
                     <Input
                       placeholder={t(`${sExpense}.TitleField.placeholder`)}
                       className="text-base"
+                      aria-required="true"
                       {...field}
                       onBlur={async () => {
                         field.onBlur() // avoid skipping other blur event listeners since we overwrite `field`
@@ -683,6 +684,7 @@ export function ExpenseForm({
                         type="text"
                         inputMode="decimal"
                         placeholder="0.00"
+                        aria-required="true"
                         onChange={(event) => {
                           const v = enforceCurrencyPattern(event.target.value)
                           const income = Number(v) < 0

@@ -16,8 +16,8 @@ export default function ExportButton({ groupId }: { groupId: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button title={t('export')} variant="secondary" size="icon">
-          <Download className="w-4 h-4" />
+        <Button title={t('export')} aria-label={t('export')} variant="secondary" size="icon">
+          <Download className="w-4 h-4" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
