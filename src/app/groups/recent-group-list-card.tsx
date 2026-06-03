@@ -43,27 +43,27 @@ export function RecentGroupListCard({
   return (
     <li key={group.id}>
       <Button
-        variant="secondary"
-        className="h-fit w-full justify-start rounded-lg border bg-card/80 py-4 text-left shadow-none hover:border-primary/25 hover:bg-card"
+        variant="ghost"
+        className="h-fit w-full justify-start rounded-none border-b px-0 py-4 text-left shadow-none hover:bg-transparent"
         asChild
       >
         <div
-          className="text-base"
+          className="text-base w-full"
           onClick={() => router.push(`/groups/${group.id}`)}
         >
-          <div className="w-full flex flex-col gap-1">
-            <div className="flex justify-between gap-2 text-base">
+          <div className="w-full flex flex-col gap-1.5">
+            <div className="flex justify-between gap-2">
               <Link
                 href={`/groups/${group.id}`}
-                className="flex-1 truncate font-semibold text-foreground"
+                className="flex-1 truncate font-display text-lg font-extrabold tracking-tight text-foreground"
               >
                 {group.name}
               </Link>
-              <span className="flex-shrink-0">
+              <span className="flex-shrink-0 flex items-center">
                 <Button
                   size="icon"
                   variant="ghost"
-                  className="-my-3 -ml-3 -mr-1.5"
+                  className="-my-2 h-8 w-8"
                   onClick={(event) => {
                     event.stopPropagation()
                     if (isStarred) {
@@ -76,9 +76,9 @@ export function RecentGroupListCard({
                   }}
                 >
                   {isStarred ? (
-                    <StarFilledIcon className="w-4 h-4 text-orange-400" />
+                    <StarFilledIcon className="w-3.5 h-3.5 text-primary" />
                   ) : (
-                    <Star className="w-4 h-4 text-muted-foreground" />
+                    <Star className="w-3.5 h-3.5 text-muted-foreground" />
                   )}
                 </Button>
                 <DropdownMenu>
@@ -86,9 +86,9 @@ export function RecentGroupListCard({
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="-my-3 -mr-3 -ml-1.5"
+                      className="-my-2 h-8 w-8"
                     >
-                      <MoreHorizontal className="w-4 h-4" />
+                      <MoreHorizontal className="w-3.5 h-3.5" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -125,29 +125,22 @@ export function RecentGroupListCard({
                 </DropdownMenu>
               </span>
             </div>
-            <div className="text-xs font-normal text-muted-foreground">
+            <div className="eyebrow">
               {groupDetail ? (
-                <div className="w-full flex items-center justify-between">
-                  <div className="flex items-center">
-                    <Users className="w-3 h-3 inline mr-1" />
-                    <span>{groupDetail._count.participants}</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Calendar className="w-3 h-3 inline mx-1" />
-                    <span>
-                      {new Date(groupDetail.createdAt).toLocaleDateString(
-                        locale,
-                        {
-                          dateStyle: 'medium',
-                        },
-                      )}
-                    </span>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <span>{groupDetail._count.participants} people</span>
+                  <span style={{ color: 'var(--hair)' }}>·</span>
+                  <span>
+                    {new Date(groupDetail.createdAt).toLocaleDateString(
+                      locale,
+                      { dateStyle: 'medium' },
+                    )}
+                  </span>
                 </div>
               ) : (
-                <div className="flex justify-between">
-                  <Skeleton className="h-4 w-6 rounded-full" />
-                  <Skeleton className="h-4 w-24 rounded-full" />
+                <div className="flex gap-3">
+                  <Skeleton className="h-3 w-12" />
+                  <Skeleton className="h-3 w-20" />
                 </div>
               )}
             </div>

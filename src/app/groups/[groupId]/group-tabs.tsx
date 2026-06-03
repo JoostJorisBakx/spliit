@@ -1,7 +1,8 @@
 'use client'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { usePathname, useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 type Props = {
   groupId: string
@@ -10,26 +11,34 @@ type Props = {
 export function GroupTabs({ groupId }: Props) {
   const t = useTranslations()
   const pathname = usePathname()
-  const value =
+  const active =
     pathname.replace(/\/groups\/[^\/]+\/([^/]+).*/, '$1') || 'expenses'
-  const router = useRouter()
+
+  const tabs = [
+    { value: 'expenses', label: t('Expenses.title') },
+    { value: 'balances', label: t('Balances.title') },
+    { value: 'activity', label: t('Activity.title') },
+    { value: 'stats', label: t('Stats.title') },
+    { value: 'information', label: t('Information.title') },
+    { value: 'edit', label: t('Settings.title') },
+  ]
 
   return (
-    <Tabs
-      value={value}
-      className="overflow-x-auto"
-      onValueChange={(value) => {
-        router.push(`/groups/${groupId}/${value}`)
-      }}
-    >
-      <TabsList className="w-max">
-        <TabsTrigger value="expenses">{t('Expenses.title')}</TabsTrigger>
-        <TabsTrigger value="balances">{t('Balances.title')}</TabsTrigger>
-        <TabsTrigger value="information">{t('Information.title')}</TabsTrigger>
-        <TabsTrigger value="stats">{t('Stats.title')}</TabsTrigger>
-        <TabsTrigger value="activity">{t('Activity.title')}</TabsTrigger>
-        <TabsTrigger value="edit">{t('Settings.title')}</TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <div className="flex gap-5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      {tabs.map(({ value, label }) => (
+        <Link
+          key={value}
+          href={`/groups/${groupId}/${value}`}
+          className={cn(
+            'relative pb-3 font-display text-lg font-extrabold tracking-tight whitespace-nowrap transition-colors',
+            active === value
+              ? 'text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[3px] after:bg-primary after:content-[\'\']'
+              : 'text-muted-foreground hover:text-foreground',
+          )}
+        >
+          {label}
+        </Link>
+      ))}
+    </div>
   )
 }

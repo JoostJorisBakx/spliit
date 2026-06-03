@@ -71,6 +71,9 @@ module.exports = {
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
       fontFamily: {
+        display: ['Schibsted Grotesk', 'system-ui', 'sans-serif'],
+        sans: ['Schibsted Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['Space Mono', 'ui-monospace', 'monospace'],
         rounded: [
           'ui-rounded',
           'Hiragino Maru Gothic ProN',

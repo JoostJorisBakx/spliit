@@ -1,54 +1,35 @@
 'use client'
 import { ActiveUserBalance } from '@/app/groups/[groupId]/expenses/active-user-balance'
-import { CategoryIcon } from '@/app/groups/[groupId]/expenses/category-icon'
-import { DocumentsCount } from '@/app/groups/[groupId]/expenses/documents-count'
-import { Button } from '@/components/ui/button'
 import { getGroupExpenses } from '@/lib/api'
 import { Currency } from '@/lib/currency'
 import { cn, formatCurrency, formatDateOnly } from '@/lib/utils'
-import { ChevronRight } from 'lucide-react'
-import { useLocale, useTranslations } from 'next-intl'
-import Link from 'next/link'
+import { useLocale } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import { Fragment } from 'react'
 
 type Expense = Awaited<ReturnType<typeof getGroupExpenses>>[number]
-
-function Participants({
-  expense,
-  participantCount,
-}: {
-  expense: Expense
-  participantCount: number
-}) {
-  const t = useTranslations('ExpenseCard')
-  const key = expense.amount > 0 ? 'paidBy' : 'receivedBy'
-  const paidFor =
-    expense.paidFor.length == participantCount && participantCount >= 4 ? (
-      <strong>{t('everyone')}</strong>
-    ) : (
-      expense.paidFor.map((paidFor, index) => (
-        <Fragment key={index}>
-          {index !== 0 && <>, </>}
-          <strong>{paidFor.participant.name}</strong>
-        </Fragment>
-      ))
-    )
-
-  const participants = t.rich(key, {
-    strong: (chunks) => <strong>{chunks}</strong>,
-    paidBy: expense.paidBy.name,
-    paidFor: () => paidFor,
-    forCount: expense.paidFor.length,
-  })
-  return <>{participants}</>
-}
 
 type Props = {
   expense: Expense
   currency: Currency
   groupId: string
   participantCount: number
+}
+
+function PayerInitials({ name }: { name: string }) {
+  const initials = name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+  return (
+    <div
+      className="participant-avatar flex-shrink-0"
+      style={{ width: 34, height: 34, fontSize: 12 }}
+    >
+      {initials}
+    </div>
+  )
 }
 
 export function ExpenseCard({
@@ -64,59 +45,43 @@ export function ExpenseCard({
     <div
       key={expense.id}
       className={cn(
-        'flex cursor-pointer items-stretch justify-between gap-2 border-b px-4 py-4 text-sm transition-colors hover:bg-accent/70 sm:mx-0 sm:rounded-lg sm:border sm:bg-card/50 sm:px-4 sm:pr-2',
+        'flex cursor-pointer items-start gap-3 py-4 transition-opacity active:opacity-55',
         expense.isReimbursement && 'italic',
       )}
       onClick={() => {
         router.push(`/groups/${groupId}/expenses/${expense.id}/edit`)
       }}
     >
-      <CategoryIcon
-        category={expense.category}
-        className="mr-2 mt-0.5 h-4 w-4 text-muted-foreground"
-      />
-      <div className="flex-1">
+      <PayerInitials name={expense.paidBy.name} />
+      <div className="flex-1 min-w-0">
         <div
           className={cn(
-            'mb-1 font-medium text-foreground',
+            'text-base font-semibold leading-snug tracking-tight text-foreground',
             expense.isReimbursement && 'italic',
           )}
         >
           {expense.title}
         </div>
-        <div className="text-xs text-muted-foreground">
-          <Participants expense={expense} participantCount={participantCount} />
+        <div className="eyebrow mt-1">
+          {expense.category?.name ?? 'Other'} · {expense.paidBy.name} paid
         </div>
-        <div className="text-xs text-muted-foreground">
+        <div className="eyebrow mt-1">
           <ActiveUserBalance {...{ groupId, currency, expense }} />
         </div>
       </div>
-      <div className="flex flex-col justify-between items-end">
+      <div className="text-right flex-shrink-0">
         <div
           className={cn(
-            'tabular-nums whitespace-nowrap',
-            expense.isReimbursement ? 'italic' : 'font-bold',
+            'tabular-nums whitespace-nowrap text-base font-bold tracking-tight',
+            expense.isReimbursement && 'italic',
           )}
         >
           {formatCurrency(currency, expense.amount, locale)}
         </div>
-        <div className="text-xs text-muted-foreground">
-          <DocumentsCount count={expense._count.documents} />
-        </div>
-        <div className="text-xs text-muted-foreground">
+        <div className="eyebrow mt-1">
           {formatDateOnly(expense.expenseDate, locale, { dateStyle: 'medium' })}
         </div>
       </div>
-      <Button
-        size="icon"
-        variant="link"
-        className="self-center hidden sm:flex"
-        asChild
-      >
-        <Link href={`/groups/${groupId}/expenses/${expense.id}/edit`}>
-          <ChevronRight className="w-4 h-4" />
-        </Link>
-      </Button>
     </div>
   )
 }

@@ -64,17 +64,17 @@ function Content({ children }: { children: React.ReactNode }) {
   const t = useTranslations()
   return (
     <TRPCProvider>
-      <header className="sticky left-0 right-0 top-0 z-50 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur-md after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-px after:bg-gradient-to-r after:from-primary/45 after:via-[#9966ff]/35 after:to-[hsl(var(--success))]/45 sm:px-8">
-        <div className="flex items-center gap-3">
+      <header className="sticky left-0 right-0 top-0 z-50 flex h-14 items-center justify-between border-b border-[var(--hair)] bg-background/95 px-4 backdrop-blur-md sm:px-8">
+        <div className="flex items-center gap-4">
           <Link
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="eyebrow transition-colors hover:text-foreground"
             href="https://jorisbakx.nl"
           >
             ← jorisbakx.nl
           </Link>
-          <span className="text-border">|</span>
+          <span style={{ color: 'var(--hair)', fontSize: 18 }}>|</span>
           <Link
-            className="font-display text-sm font-semibold text-foreground transition-colors hover:text-primary sm:text-base"
+            className="font-display text-base font-extrabold tracking-tight text-foreground transition-colors hover:text-primary"
             href="/"
           >
             Spliit

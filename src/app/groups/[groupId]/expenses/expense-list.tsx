@@ -159,22 +159,21 @@ const ExpenseListForSearch = ({
         if (!groupExpenses || groupExpenses.length === 0) return null
 
         return (
-          <div key={expenseGroup} className="flex flex-col gap-2">
-            <div
-              className={
-                'sticky top-14 z-10 border-b bg-background/90 py-2 pl-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground backdrop-blur sm:pl-6'
-              }
-            >
-              {t(`Groups.${expenseGroup}`)}
+          <div key={expenseGroup}>
+            <div className="sticky top-14 z-10 bg-background/95 backdrop-blur py-2">
+              <span className="eyebrow">{t(`Groups.${expenseGroup}`)}</span>
             </div>
-            {groupExpenses.map((expense) => (
-              <ExpenseCard
-                key={expense.id}
-                expense={expense}
-                currency={getCurrencyFromGroup(group)}
-                groupId={groupId}
-                participantCount={group.participants.length}
-              />
+            <div className="hairline" />
+            {groupExpenses.map((expense, idx) => (
+              <div key={expense.id}>
+                <ExpenseCard
+                  expense={expense}
+                  currency={getCurrencyFromGroup(group)}
+                  groupId={groupId}
+                  participantCount={group.participants.length}
+                />
+                {idx < groupExpenses.length - 1 && <div className="hairline" />}
+              </div>
             ))}
           </div>
         )
