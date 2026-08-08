@@ -38,6 +38,7 @@ function createHealthResponse(
     headers: {
       'Cache-Control': 'no-cache, no-store, must-revalidate',
       'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
     },
   })
 }
